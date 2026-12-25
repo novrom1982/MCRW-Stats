@@ -1,0 +1,41 @@
+# Конфигурация MCRW-Stats для сервера MC Real World
+language: "ru_RU"
+
+# Основной мир, в котором хранятся папки stats/, advancements/ и playerdata/
+main-world: "world"
+
+# Синхронизация и автоочистка удалённых неактивных аккаунтов
+cleanup:
+  # Проверять при запуске сервера наличие ванильных файлов игрока (stats/<uuid>.json или playerdata/<uuid>.dat).
+  # Если сервер удалил неактивный аккаунт (30+ дней отсутствия), запись в data.db автоматически стирается.
+  prune-deleted-accounts-on-startup: true
+  # Дополнительно проверять существование файлов при каждом открытии /stats или /joindate оффлайн-игрока
+  verify-files-on-lookup: true
+  # Интервал фонового обновления кэша Топ-10 и сохранения активности онлайн-игроков (в секундах)
+  autosave-interval-seconds: 300
+
+# Настройки GUI меню статистики
+gui:
+  # Время в секундах, в течение которого нужно нажать кнопку сброса второй раз для подтверждения
+  reset-confirm-timeout-seconds: 10
+  # Звуки интерфейса (имена из org.bukkit.Sound)
+  sounds:
+    open: "UI_BUTTON_CLICK"
+    tab-switch: "ITEM_BOOK_PAGE_TURN"
+    reset-warning: "BLOCK_NOTE_BLOCK_BASS"
+    reset-success: "ENTITY_PLAYER_LEVELUP"
+    denied: "ENTITY_VILLAGER_NO"
+
+# Настройки формулы индекса активности (0.0 - 100.0) для MCRWStatsAPI (используется в MCRW-Bank)
+activity-score:
+  # Веса компонентов (в сумме должны давать 100.0)
+  weights:
+    days-since-join: 20.0      # Стаж с первого входа
+    play-time-hours: 35.0      # Общее время в игре
+    unique-active-days: 30.0   # Уникальные календарные дни посещения
+    advancements-percent: 15.0 # Процент выполненных достижений
+  # Целевые значения (порог 100% по каждому критерию)
+  targets:
+    days-since-join: 60        # 60 дней с первого входа = максимум баллов по стажу
+    play-time-hours: 100       # 100 часов в игре = максимум баллов по онлайну
+    unique-active-days: 25     # 25 уникальных дней входа = максимум баллов по регулярности
