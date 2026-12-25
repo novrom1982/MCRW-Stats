@@ -583,11 +583,25 @@ public final class StatsMenuBuilder {
         SkullMeta meta = (SkullMeta) head.getItemMeta();
         if (meta != null) {
             OfflinePlayer op = Bukkit.getOfflinePlayer(uuid);
-            meta.setOwningPlayer(op);
+            String playerName = op.getName() != null ? op.getName() : "";
+
+            com.destroystokyo.paper.profile.PlayerProfile profile = Bukkit.createProfile(uuid, playerName);
+            ru.mcrealworld.stats.service.SkinsRestorerMySqlService.SkinTexture tex =
+                    plugin.getSkinsService().getOrLoadAsync(uuid, playerName);
+            if (tex != null) {
+                plugin.getSkinsService().applyToProfile(profile, tex);
+            }
+            meta.setPlayerProfile(profile);
+
             meta.displayName(name);
             if (lore != null && !lore.isEmpty()) meta.lore(lore);
+            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
             head.setItemMeta(meta);
         }
+        head.setData(io.papermc.paper.datacomponent.DataComponentTypes.TOOLTIP_DISPLAY,
+                io.papermc.paper.datacomponent.item.TooltipDisplay.tooltipDisplay()
+                        .addHiddenComponents(io.papermc.paper.datacomponent.DataComponentTypes.PROFILE)
+                        .build());
         return head;
     }
 }

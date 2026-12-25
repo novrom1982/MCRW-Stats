@@ -39,3 +39,13 @@ activity-score:
     days-since-join: 60        # 60 дней с первого входа = максимум баллов по стажу
     play-time-hours: 100       # 100 часов в игре = максимум баллов по онлайну
     unique-active-days: 25     # 25 уникальных дней входа = максимум баллов по регулярности
+
+# Опциональная подгрузка скинов оффлайн-игроков из MySQL базы SkinsRestorer (для Топ-10)
+skins-mysql:
+  enabled: false
+  host: "127.0.0.1"
+  port: 3306
+  database: "skins"
+  username: "root"
+  password: ""
+  table-prefix: "sr_"

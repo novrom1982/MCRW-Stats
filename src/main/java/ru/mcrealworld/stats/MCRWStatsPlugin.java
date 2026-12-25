@@ -11,6 +11,7 @@ import ru.mcrealworld.stats.gui.StatsMenuBuilder;
 import ru.mcrealworld.stats.listener.PlayerActivityListener;
 import ru.mcrealworld.stats.listener.StatsGuiListener;
 import ru.mcrealworld.stats.locale.LocaleManager;
+import ru.mcrealworld.stats.service.SkinsRestorerMySqlService;
 import ru.mcrealworld.stats.service.StatsService;
 import ru.mcrealworld.stats.service.VanillaStatsParser;
 import ru.mcrealworld.stats.storage.DatabaseManager;
@@ -26,10 +27,12 @@ public final class MCRWStatsPlugin extends JavaPlugin {
     private VanillaStatsParser statsParser;
     private StatsService statsService;
     private StatsMenuBuilder menuBuilder;
+    private SkinsRestorerMySqlService skinsService;
 
     public static MCRWStatsPlugin getInstance() {
         return instance;
     }
+    public SkinsRestorerMySqlService getSkinsService() { return skinsService; }
 
     @Override
     public void onEnable() {
@@ -48,6 +51,7 @@ public final class MCRWStatsPlugin extends JavaPlugin {
 
         this.statsParser = new VanillaStatsParser(this);
         this.statsService = new StatsService(this);
+        this.skinsService = new SkinsRestorerMySqlService(this);
         this.menuBuilder = new StatsMenuBuilder(this);
 
         registerCommands();
