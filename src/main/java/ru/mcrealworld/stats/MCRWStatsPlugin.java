@@ -63,6 +63,11 @@ public final class MCRWStatsPlugin extends JavaPlugin {
             }, 60L);
         }
 
+        Bukkit.getScheduler().runTaskLaterAsynchronously(this, () -> {
+            String report = statsService.syncAllExistingPlayersWithReport();
+            getLogger().info(report);
+        }, 100L);
+
         long autosaveTicks = Math.max(60L, getConfig().getLong("cleanup.autosave-interval-seconds", 300L)) * 20L;
         Bukkit.getScheduler().runTaskTimer(this, () -> {
             for (Player online : Bukkit.getOnlinePlayers()) {

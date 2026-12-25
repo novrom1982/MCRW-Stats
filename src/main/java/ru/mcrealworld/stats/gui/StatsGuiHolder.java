@@ -15,22 +15,31 @@ public final class StatsGuiHolder implements InventoryHolder {
         MINING,
         TRAVEL,
         ADVANCEMENTS,
-        TOP
+        TOP,
+        CONFIRM_RESET
     }
 
     public static final List<String> TOP_CATEGORIES = List.of(
             "playtime",
             "mob_kills",
+            "player_kills",
             "blocks_mined",
+            "blocks_placed",
+            "diamonds_mined",
+            "ancient_debris",
             "advancements",
-            "active_days"
+            "active_days",
+            "villager_trades",
+            "fish_caught",
+            "aviate_distance"
     );
 
     private final UUID targetUuid;
     private final String targetName;
     private Tab activeTab;
     private int topCategoryIndex;
-    private long resetConfirmExpiresAt;
+    private String selectedAdvancementCategory;
+    private int advancementPage;
     private Inventory inventory;
 
     public StatsGuiHolder(UUID targetUuid, String targetName, Tab activeTab) {
@@ -38,7 +47,8 @@ public final class StatsGuiHolder implements InventoryHolder {
         this.targetName = targetName;
         this.activeTab = activeTab;
         this.topCategoryIndex = 0;
-        this.resetConfirmExpiresAt = 0L;
+        this.selectedAdvancementCategory = null;
+        this.advancementPage = 0;
     }
 
     @Override
@@ -64,27 +74,42 @@ public final class StatsGuiHolder implements InventoryHolder {
 
     public void setActiveTab(Tab activeTab) {
         this.activeTab = activeTab;
-        this.resetConfirmExpiresAt = 0L;
+        if (activeTab != Tab.ADVANCEMENTS) {
+            this.selectedAdvancementCategory = null;
+            this.advancementPage = 0;
+        }
+    }
+
+    public int getTopCategoryIndex() {
+        return topCategoryIndex;
     }
 
     public String getCurrentTopCategory() {
         return TOP_CATEGORIES.get(topCategoryIndex % TOP_CATEGORIES.size());
     }
 
-    public void cycleTopCategory() {
+    public void nextTopCategory() {
         this.topCategoryIndex = (this.topCategoryIndex + 1) % TOP_CATEGORIES.size();
     }
 
-    public boolean isResetConfirmActive() {
-        return System.currentTimeMillis() < resetConfirmExpiresAt;
+    public void prevTopCategory() {
+        this.topCategoryIndex = (this.topCategoryIndex - 1 + TOP_CATEGORIES.size()) % TOP_CATEGORIES.size();
     }
 
-    public void armResetConfirm(int timeoutSeconds) {
-        this.resetConfirmExpiresAt = System.currentTimeMillis() + (timeoutSeconds * 1000L);
+    public String getSelectedAdvancementCategory() {
+        return selectedAdvancementCategory;
     }
 
-    public void clearResetConfirm() {
-        this.resetConfirmExpiresAt = 0L;
+    public void setSelectedAdvancementCategory(String category) {
+        this.selectedAdvancementCategory = category;
+        this.advancementPage = 0;
+    }
+
+    public int getAdvancementPage() {
+        return advancementPage;
+    }
+
+    public void setAdvancementPage(int page) {
+        this.advancementPage = Math.max(0, page);
     }
 }
-

@@ -110,6 +110,100 @@ public final class StatsService {
     }
 
     /**
+     * Сканирует все живые файлы в world/players/stats/ (и world/stats/)
+     * и обновляет кэш Топ-10 для всех игроков сервера, включая оффлайн.
+     */
+    public String syncAllExistingPlayersWithReport() {
+        File worldFolder = plugin.getStatsParser().resolveMainWorldFolder();
+        File modernDir = new File(worldFolder, "players/stats");
+        File legacyDir = new File(worldFolder, "stats");
+        File statsDir = modernDir.exists() ? modernDir : legacyDir;
+
+
+        File[] files = statsDir.listFiles((d, name) -> name.endsWith(".json"));
+        if (files == null || files.length == 0) {
+            return "Папка пуста или не найдена: " + statsDir.getAbsolutePath();
+        }
+
+        Map<UUID, String> userCacheNames = loadUserCacheNames();
+        int synced = 0;
+        int noName = 0;
+
+        for (File f : files) {
+            String raw = f.getName();
+            if (raw.length() <= 5) continue;
+
+            UUID uuid;
+            try {
+                uuid = UUID.fromString(raw.substring(0, raw.length() - 5));
+            } catch (IllegalArgumentException e) {
+                continue;
+            }
+
+            OfflinePlayer op = Bukkit.getOfflinePlayer(uuid);
+            String name = op.getName();
+            if (name == null || name.isBlank()) {
+                name = userCacheNames.get(uuid);
+            }
+            if (name == null || name.isBlank()) {
+                name = readEssentialsLastAccountName(uuid);
+            }
+            if (name == null || name.isBlank()) {
+                // Если ника нет ни в usercache, ни в Essentials — проверяем Jobs/LuckPerms или пропускаем
+                noName++;
+                continue;
+            }
+
+            long firstPlayed = op.getFirstPlayed();
+            if (firstPlayed <= 0L) {
+                File dataFile = plugin.getStatsParser().getPlayerDataFile(uuid);
+                firstPlayed = dataFile.exists() ? dataFile.lastModified() : f.lastModified();
+            }
+
+            int activeDays = plugin.getDatabaseManager().countActiveDays(uuid);
+            PlayerStatsSnapshot snapshot = plugin.getStatsParser().parseFromJsonFallback(uuid, name, firstPlayed, activeDays, f);
+            plugin.getDatabaseManager().upsertSnapshotCache(snapshot);
+            synced++;
+        }
+
+        return "Файлов в " + statsDir.getName() + ": " + files.length + " | Прогружено: " + synced + " | Без ника в кэше: " + noName;
+    }
+
+    private Map<UUID, String> loadUserCacheNames() {
+        Map<UUID, String> map = new HashMap<>();
+        File cacheFile = new File(Bukkit.getWorldContainer(), "usercache.json");
+        if (!cacheFile.exists()) return map;
+        try (java.io.FileReader reader = new java.io.FileReader(cacheFile, StandardCharsets.UTF_8)) {
+            com.google.gson.JsonElement el = com.google.gson.JsonParser.parseReader(reader);
+            if (el != null && el.isJsonArray()) {
+                for (com.google.gson.JsonElement item : el.getAsJsonArray()) {
+                    if (!item.isJsonObject()) continue;
+                    com.google.gson.JsonObject obj = item.getAsJsonObject();
+                    if (obj.has("uuid") && obj.has("name")) {
+                        try {
+                            map.put(UUID.fromString(obj.get("uuid").getAsString()), obj.get("name").getAsString());
+                        } catch (IllegalArgumentException ignored) {
+                        }
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return map;
+    }
+
+    private String readEssentialsLastAccountName(UUID uuid) {
+        File essFile = new File("plugins/Essentials/userdata/" + uuid + ".yml");
+        if (!essFile.exists()) return null;
+        try {
+            org.bukkit.configuration.file.YamlConfiguration cfg = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(essFile);
+            return cfg.getString("last-account-name");
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    /**
      * Полностью обнуляет ванильную статистику, достижения и счётчики активности игрока,
      * но сохраняет файлы аккаунта на диске и дату первого входа (firstPlayed).
      */
@@ -196,6 +290,7 @@ public final class StatsService {
             String formatted = switch (category) {
                 case "playtime" -> formatDurationSeconds(((long) row.value()) / 20L);
                 case "advancements" -> String.format(Locale.US, "%.1f%%", row.value());
+                case "aviate_distance" -> formatKm((long) row.value()) + " км";
                 default -> formatNumber((long) row.value());
             };
             result.add(new LeaderboardEntry(row.uuid(), row.name(), (long) row.value(), formatted, daysJoin));

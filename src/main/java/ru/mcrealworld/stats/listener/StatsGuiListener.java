@@ -1,6 +1,5 @@
 package ru.mcrealworld.stats.listener;
 
-import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -10,8 +9,12 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import ru.mcrealworld.stats.MCRWStatsPlugin;
 import ru.mcrealworld.stats.gui.StatsGuiHolder;
 import ru.mcrealworld.stats.gui.StatsGuiHolder.Tab;
+import ru.mcrealworld.stats.gui.StatsMenuBuilder;
+import ru.mcrealworld.stats.model.PlayerStatsSnapshot;
 
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 public final class StatsGuiListener implements Listener {
 
@@ -37,6 +40,22 @@ public final class StatsGuiListener implements Listener {
 
         int slot = event.getSlot();
 
+        // Обработка отдельного окна подтверждения сброса (27 слотов)
+        if (holder.getActiveTab() == Tab.CONFIRM_RESET) {
+            if (slot == 11 && player.getUniqueId().equals(holder.getTargetUuid())) {
+                plugin.getStatsService().resetPlayerStatistics(player);
+                playSound(player, "reset-success");
+                plugin.getLocaleManager().send(player, "messages.reset.success");
+                holder.setActiveTab(Tab.GENERAL);
+                refreshGui(player, holder);
+            } else if (slot == 15) {
+                playSound(player, "open");
+                holder.setActiveTab(Tab.GENERAL);
+                refreshGui(player, holder);
+            }
+            return;
+        }
+
         if (slot == 49) {
             playSound(player, "open");
             player.closeInventory();
@@ -53,43 +72,70 @@ public final class StatsGuiListener implements Listener {
             default -> null;
         };
 
-        if (selectedTab != null && selectedTab != holder.getActiveTab()) {
-            holder.setActiveTab(selectedTab);
-            playSound(player, "tab-switch");
-            refreshGui(player, holder);
-            return;
-        }
-
-        if (holder.getActiveTab() == Tab.TOP && slot == 13) {
-            holder.cycleTopCategory();
-            playSound(player, "tab-switch");
-            refreshGui(player, holder);
-            return;
-        }
-
-        if (slot == 53 && player.getUniqueId().equals(holder.getTargetUuid())) {
-            int timeout = plugin.getConfig().getInt("gui.reset-confirm-timeout-seconds", 10);
-            if (!holder.isResetConfirmActive()) {
-                holder.armResetConfirm(timeout);
-                playSound(player, "reset-warning");
-                plugin.getLocaleManager().send(player, "messages.reset.prompt", Map.of("seconds", String.valueOf(timeout)));
-                refreshGui(player, holder);
-
-                Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                    if (player.isOnline()
-                            && player.getOpenInventory().getTopInventory().getHolder() instanceof StatsGuiHolder current
-                            && current == holder
-                            && !current.isResetConfirmActive()) {
-                        refreshGui(player, current);
-                    }
-                }, (timeout * 20L) + 5L);
-            } else {
-                holder.clearResetConfirm();
-                plugin.getStatsService().resetPlayerStatistics(player);
-                playSound(player, "reset-success");
-                plugin.getLocaleManager().send(player, "messages.reset.success");
+        if (selectedTab != null) {
+            if (selectedTab != holder.getActiveTab() || selectedTab == Tab.ADVANCEMENTS) {
+                holder.setActiveTab(selectedTab);
+                holder.setSelectedAdvancementCategory(null);
+                playSound(player, "tab-switch");
                 refreshGui(player, holder);
             }
+            return;
+        }
+
+        // Интерактивная вкладка Достижения
+        if (holder.getActiveTab() == Tab.ADVANCEMENTS) {
+            if (holder.getSelectedAdvancementCategory() == null) {
+                Optional<PlayerStatsSnapshot> snapOpt = plugin.getStatsService().loadSnapshot(holder.getTargetUuid());
+                if (snapOpt.isPresent()) {
+                    List<String> keys = new ArrayList<>(snapOpt.get().advancementCategories().keySet());
+                    for (int i = 0; i < StatsMenuBuilder.ADV_CATEGORY_SLOTS.length && i < keys.size(); i++) {
+                        if (slot == StatsMenuBuilder.ADV_CATEGORY_SLOTS[i]) {
+                            holder.setSelectedAdvancementCategory(keys.get(i));
+                            playSound(player, "tab-switch");
+                            refreshGui(player, holder);
+                            return;
+                        }
+                    }
+                }
+            } else {
+                if (slot == 40) {
+                    holder.setSelectedAdvancementCategory(null);
+                    playSound(player, "tab-switch");
+                    refreshGui(player, holder);
+                    return;
+                }
+                if (slot == 38 && holder.getAdvancementPage() > 0) {
+                    holder.setAdvancementPage(holder.getAdvancementPage() - 1);
+                    playSound(player, "tab-switch");
+                    refreshGui(player, holder);
+                    return;
+                }
+                if (slot == 42 && event.getCurrentItem() != null) {
+                    holder.setAdvancementPage(holder.getAdvancementPage() + 1);
+                    playSound(player, "tab-switch");
+                    refreshGui(player, holder);
+                    return;
+                }
+            }
+        }
+
+        // Переключение 12 категорий Топ-10 (ЛКМ вперёд, ПКМ назад)
+        if (holder.getActiveTab() == Tab.TOP && slot == 13) {
+            if (event.isRightClick()) {
+                holder.prevTopCategory();
+            } else {
+                holder.nextTopCategory();
+            }
+            playSound(player, "tab-switch");
+            refreshGui(player, holder);
+            return;
+        }
+
+        // Открытие отдельного окна подтверждения сброса статистики
+        if (slot == 53 && player.getUniqueId().equals(holder.getTargetUuid())) {
+            holder.setActiveTab(Tab.CONFIRM_RESET);
+            playSound(player, "reset-warning");
+            refreshGui(player, holder);
         }
     }
 
@@ -109,8 +155,7 @@ public final class StatsGuiListener implements Listener {
     private void playSound(Player player, String key) {
         String raw = plugin.getConfig().getString("gui.sounds." + key, "UI_BUTTON_CLICK");
         try {
-            Sound sound = Sound.valueOf(raw.toUpperCase());
-            player.playSound(player.getLocation(), sound, 0.7f, 1.0f);
+            player.playSound(player.getLocation(), Sound.valueOf(raw.toUpperCase()), 0.7f, 1.0f);
         } catch (IllegalArgumentException ignored) {
         }
     }

@@ -24,33 +24,33 @@ gui:
     general:
       name: "<green><bold>Общая информация</bold></green>"
       lore:
-        - "<gray>Сводка профиля, стаж, онлайн</gray>"
-        - "<gray>и индекс активности игрока.</gray>"
+        - "<gray>Сводка профиля, стаж, онлайн,</gray>"
+        - "<gray>активность и индекс для банка.</gray>"
     combat:
       name: "<red><bold>Бой (PvP и PvE)</bold></red>"
       lore:
-        - "<gray>Победы над игроками и мобами,</gray>"
-        - "<gray>смерти и нанесённый урон.</gray>"
+        - "<gray>Победы в PvP, охота на мобов,</gray>"
+        - "<gray>боссы, рейды и урон.</gray>"
     mining:
       name: "<aqua><bold>Добыча и строительство</bold></aqua>"
       lore:
-        - "<gray>Добытые руды, поставленные</gray>"
-        - "<gray>блоки и созданные предметы.</gray>"
+        - "<gray>Все руды, постройка блоков,</gray>"
+        - "<gray>ремесло и износ инструментов.</gray>"
     travel:
       name: "<yellow><bold>Путешествия и мир</bold></yellow>"
       lore:
-        - "<gray>Пройденные расстояния, полёты,</gray>"
-        - "<gray>рыбалка и торговля с жителями.</gray>"
+        - "<gray>Дистанции по земле, воздуху</gray>"
+        - "<gray>и воде, фермерство и быт.</gray>"
     advancements:
       name: "<light_purple><bold>Достижения</bold></light_purple>"
       lore:
-        - "<gray>Прогресс выполнения достижений</gray>"
-        - "<gray>по всем мирам и категориям.</gray>"
+        - "<gray>Прогресс по веткам и просмотр</gray>"
+        - "<gray>выполненных и открытых задач.</gray>"
     top:
       name: "<gold><bold>Топ-10 игроков</bold></gold>"
       lore:
-        - "<gray>Рейтинг самых активных</gray>"
-        - "<gray>игроков сервера.</gray>"
+        - "<gray>Рейтинги сервера по 12</gray>"
+        - "<gray>различным категориям.</gray>"
 
   items:
     profile:
@@ -63,14 +63,44 @@ gui:
         - "<gray>Уникальных дней активности:</gray> <green><active_days></green>"
         - "<gray>Индекс активности:</gray> <gold><activity_score> / 100</gold>"
     general-survival:
-      name: "<gold><bold>Выживание и развитие</bold></gold>"
+      name: "<gold><bold>Выживание и опыт</bold></gold>"
       lore:
         - ""
         - "<gray>Всего смертей:</gray> <red><deaths></red>"
-        - "<gray>Убийств мобов:</gray> <white><mob_kills></white>"
-        - "<gray>Убийств игроков:</gray> <white><player_kills></white>"
-        - "<gray>Выполнено достижений:</gray> <light_purple><adv_done> / <adv_total> (<adv_percent>%)</light_purple>"
+        - "<gray>Без смертей (текущая серия):</gray> <green><time_since_death></green>"
+        - "<gray>Без сна (до фантомов):</gray> <yellow><time_since_rest></yellow>"
         - "<gray>Зачаровано предметов:</gray> <aqua><enchanted></aqua>"
+    general-combat-brief:
+      name: "<red><bold>Боевая сводка</bold></red>"
+      lore:
+        - ""
+        - "<gray>Убито игроков:</gray> <green><player_kills></green>"
+        - "<gray>Соотношение K/D:</gray> <yellow><kd_ratio></yellow>"
+        - "<gray>Убито мобов:</gray> <white><mob_kills></white>"
+        - "<gray>Нанесено урона:</gray> <red><damage_dealt> ❤</red>"
+    general-resources-brief:
+      name: "<aqua><bold>Ресурсная сводка</bold></aqua>"
+      lore:
+        - ""
+        - "<gray>Всего добыто блоков:</gray> <white><total_mined></white>"
+        - "<gray>Всего поставлено блоков:</gray> <white><total_placed></white>"
+        - "<gray>Скрафчено предметов:</gray> <green><items_crafted></green>"
+        - "<gray>Добыто алмазов / обломков:</gray> <aqua><diamond_ore></aqua> / <dark_purple><ancient_debris></dark_purple>"
+    general-social-brief:
+      name: "<yellow><bold>Мир и взаимодействие</bold></yellow>"
+      lore:
+        - ""
+        - "<gray>Торгов с жителями:</gray> <green><villager_trades></green>"
+        - "<gray>Поймано рыбы:</gray> <aqua><fish_caught></aqua>"
+        - "<gray>Разведено животных:</gray> <gold><animals_bred></gold>"
+        - "<gray>Сыграно на нотных блоках:</gray> <light_purple><noteblocks></light_purple>"
+    general-adv-brief:
+      name: "<light_purple><bold>Прогресс достижений</bold></light_purple>"
+      lore:
+        - ""
+        - "<gray>Выполнено:</gray> <white><adv_done> из <adv_total></white> <green>(<adv_percent>%)</green>"
+        - "<gray>Шкала:</gray> <progress_bar>"
+
     combat-pvp:
       name: "<red><bold>PvP статистика</bold></red>"
       lore:
@@ -78,14 +108,30 @@ gui:
         - "<gray>Убито игроков:</gray> <green><player_kills></green>"
         - "<gray>Смертей от игроков:</gray> <red><player_deaths></red>"
         - "<gray>Соотношение K/D:</gray> <yellow><kd_ratio></yellow>"
-    combat-pve:
-      name: "<gold><bold>Охота на мобов</bold></gold>"
+    combat-undead:
+      name: "<dark_green><bold>Ночные мобы и нежить</bold></dark_green>"
       lore:
         - ""
         - "<gray>Всего убито мобов:</gray> <white><mob_kills></white>"
-        - "<gray>Зомби / Скелеты / Криперы:</gray> <gray><zombies> / <skeletons> / <creepers></gray>"
-        - "<gray>Эндермены / Визер-скелеты:</gray> <gray><endermen> / <wither_skeletons></gray>"
-        - "<gray>Дракон Края / Визер / Страж:</gray> <light_purple><ender_dragons> / <withers> / <wardens></light_purple>"
+        - "<gray>Зомби (все виды):</gray> <green><zombies></green>"
+        - "<gray>Скелеты (все виды):</gray> <white><skeletons></white>"
+        - "<gray>Криперы / Пауки:</gray> <yellow><creepers></yellow> / <gray><spiders></gray>"
+        - "<gray>Ведьмы / Фантомы:</gray> <light_purple><witches></light_purple> / <aqua><phantoms></aqua>"
+    combat-dimensions:
+      name: "<dark_purple><bold>Мобы Незера и Края</bold></dark_purple>"
+      lore:
+        - ""
+        - "<gray>Эндермены / Шалкеры:</gray> <light_purple><endermen></light_purple> / <light_purple><shulkers></light_purple>"
+        - "<gray>Визер-скелеты / Ифриты:</gray> <gray><wither_skeletons></gray> / <gold><blazes></gold>"
+        - "<gray>Гасты / Пиглины:</gray> <white><ghasts></white> / <yellow><piglins></yellow>"
+    combat-bosses:
+      name: "<gold><bold>Боссы и мини-боссы</bold></gold>"
+      lore:
+        - ""
+        - "<gray>Дракон Края:</gray> <light_purple><ender_dragons></light_purple>"
+        - "<gray>Визер (Иссушитель):</gray> <dark_gray><withers></dark_gray>"
+        - "<gray>Хранитель (Warden):</gray> <dark_aqua><wardens></dark_aqua>"
+        - "<gray>Древний страж / Разоритель:</gray> <aqua><elder_guardians></aqua> / <red><ravagers></red>"
     combat-damage:
       name: "<yellow><bold>Урон и защита</bold></yellow>"
       lore:
@@ -93,60 +139,151 @@ gui:
         - "<gray>Нанесено урона:</gray> <green><damage_dealt> ❤</green>"
         - "<gray>Получено урона:</gray> <red><damage_taken> ❤</red>"
         - "<gray>Заблокировано щитом:</gray> <aqua><damage_blocked> ❤</aqua>"
-    mining-ores:
-      name: "<aqua><bold>Добыча ценных руд</bold></aqua>"
+    combat-raids:
+      name: "<gold><bold>Рейды и разбойники</bold></gold>"
       lore:
         - ""
-        - "<gray>Всего добыто блоков:</gray> <white><total_mined></white>"
+        - "<gray>Вызвано рейдов:</gray> <yellow><raids_triggered></yellow>"
+        - "<gray>Побеждено рейдов:</gray> <green><raids_won></green>"
+        - "<gray>Убито разбойников / поборников:</gray> <gray><pillagers></gray> / <red><vindicators></red>"
+    mining-precious:
+      name: "<aqua><bold>Драгоценные и редкие руды</bold></aqua>"
+      lore:
+        - ""
         - "<gray>Древние обломки (Незерит):</gray> <dark_purple><ancient_debris></dark_purple>"
         - "<gray>Алмазная руда:</gray> <aqua><diamond_ore></aqua>"
         - "<gray>Изумрудная руда:</gray> <green><emerald_ore></green>"
-        - "<gray>Золотая / Железная руда:</gray> <yellow><gold_ore></yellow> / <white><iron_ore></white>"
-        - "<gray>Угольная / Медная руда:</gray> <gray><coal_ore> / <copper_ore></gray>"
-    mining-building:
-      name: "<gold><bold>Строительство и ремесло</bold></gold>"
+    mining-common-ores:
+      name: "<gold><bold>Основные руды</bold></gold>"
       lore:
         - ""
-        - "<gray>Поставлено блоков:</gray> <white><total_placed></white>"
+        - "<gray>Золотая руда:</gray> <yellow><gold_ore></yellow>"
+        - "<gray>Железная руда:</gray> <white><iron_ore></white>"
+        - "<gray>Медная руда:</gray> <gold><copper_ore></gold>"
+        - "<gray>Угольная руда:</gray> <gray><coal_ore></gray>"
+        - "<gray>Редстоун / Лазурит / Кварц:</gray> <red><redstone_ore></red> / <blue><lapis_ore></blue> / <white><quartz_ore></white>"
+    mining-landscape:
+      name: "<green><bold>Добыча и строительство</bold></green>"
+      lore:
+        - ""
+        - "<gray>Всего добыто блоков:</gray> <white><total_mined></white>"
+        - "<gray>Всего поставлено блоков:</gray> <white><total_placed></white>"
+        - "<gray>Камень / Глубинный сланец:</gray> <gray><stone_mined></gray> / <dark_gray><deepslate_mined></dark_gray>"
+        - "<gray>Добыто брёвен (дерева):</gray> <gold><logs_mined></gold>"
+    mining-crafting:
+      name: "<yellow><bold>Ремесло и кузнечное дело</bold></yellow>"
+      lore:
+        - ""
         - "<gray>Скрафчено предметов:</gray> <green><items_crafted></green>"
-        - "<gray>Использовано инструментов:</gray> <yellow><items_used></yellow>"
-        - "<gray>Сломано инструментов:</gray> <red><items_broken></red>"
-    travel-distance:
-      name: "<yellow><bold>Преодоленные расстояния</bold></yellow>"
+        - "<gray>Зачаровано предметов:</gray> <light_purple><enchanted></light_purple>"
+        - "<gray>Починено на наковальне:</gray> <aqua><anvil_used></aqua>"
+        - "<gray>Переплавлено в печах:</gray> <gold><furnace_used></gold>"
+    mining-tools:
+      name: "<red><bold>Инструменты и износ</bold></red>"
       lore:
         - ""
-        - "<gray>Пешком и бегом:</gray> <white><walk_km> км</white>"
+        - "<gray>Использовано предметов:</gray> <yellow><items_used></yellow>"
+        - "<gray>Сломано инструментов всего:</gray> <red><items_broken></red>"
+        - "<gray>Сломано кирок / лопат / топоров:</gray> <aqua><pickaxes_broken></aqua> / <gray><shovels_broken></gray> / <gold><axes_broken></gold>"
+    mining-containers:
+      name: "<light_purple><bold>Механизмы и хранилища</bold></light_purple>"
+      lore:
+        - ""
+        - "<gray>Открыто сундуков / бочек:</gray> <gold><chests_opened></gold> / <yellow><barrels_opened></yellow>"
+        - "<gray>Открыто шалкеров / эндер-сундуков:</gray> <light_purple><shulkers_opened></light_purple> / <dark_purple><enderchests_opened></dark_purple>"
+        - "<gray>Использовано зельеварок / маяков:</gray> <green><brewing_used></green> / <aqua><beacons_used></aqua>"
+
+    travel-ground:
+      name: "<yellow><bold>Наземные передвижения</bold></yellow>"
+      lore:
+        - ""
+        - "<gray>Пешком:</gray> <white><walk_km> км</white>"
+        - "<gray>Бегом (спринт):</gray> <green><sprint_km> км</green>"
+        - "<gray>Крадучись (на шифте):</gray> <gray><crouch_km> км</gray>"
+        - "<gray>Подъём по лестницам / лианам:</gray> <gold><climb_km> км</gold>"
+        - "<gray>Совершено прыжков:</gray> <aqua><jumps></aqua>"
+    travel-air-water:
+      name: "<aqua><bold>Воздух и вода</bold></aqua>"
+      lore:
+        - ""
         - "<gray>Полёт на элитрах:</gray> <aqua><aviate_km> км</aqua>"
         - "<gray>На лодке:</gray> <blue><boat_km> км</blue>"
-        - "<gray>Верхом (лошадь/свинья/страйдер):</gray> <gold><mount_km> км</gold>"
         - "<gray>Вплавь и под водой:</gray> <dark_aqua><swim_km> км</dark_aqua>"
-    travel-world:
-      name: "<green><bold>Активность в мире</bold></green>"
+    travel-mounts:
+      name: "<gold><bold>Транспорт и верховая езда</bold></gold>"
       lore:
         - ""
-        - "<gray>Совершено прыжков:</gray> <white><jumps></white>"
-        - "<gray>Поймано рыбы:</gray> <aqua><fish_caught></aqua>"
-        - "<gray>Торгов с жителями:</gray> <emerald><villager_trades></emerald>"
+        - "<gray>Всего верхом и в транспорте:</gray> <gold><mount_km> км</gold>"
+        - "<gray>На лошади:</gray> <yellow><horse_km> км</yellow>"
+        - "<gray>На вагонетке:</gray> <gray><minecart_km> км</gray>"
+        - "<gray>На страйдере / свинье / гасте:</gray> <red><strider_km></red> / <light_purple><pig_km></light_purple> / <white><ghast_km> км</white>"
+    travel-farming:
+      name: "<green><bold>Фермерство и природа</bold></green>"
+      lore:
+        - ""
         - "<gray>Разведено животных:</gray> <yellow><animals_bred></yellow>"
+        - "<gray>Приручено питомцев:</gray> <green><animals_tamed></green>"
+        - "<gray>Поймано рыбы:</gray> <aqua><fish_caught></aqua>"
+        - "<gray>Посажено растений в горшки:</gray> <gold><potted_plants></gold>"
+    travel-villagers:
+      name: "<green><bold>Деревни и торговля</bold></green>"
+      lore:
+        - ""
+        - "<gray>Торгов с жителями:</gray> <green><villager_trades></green>"
+        - "<gray>Подарков жителям (Герой деревни):</gray> <yellow><villager_gifts></yellow>"
+        - "<gray>Звонов в колокол:</gray> <gold><bell_rings></gold>"
+    travel-lifestyle:
+      name: "<light_purple><bold>Быт и активность</bold></light_purple>"
+      lore:
+        - ""
         - "<gray>Ночей пропущено в кровати:</gray> <light_purple><sleep_in_bed></light_purple>"
+        - "<gray>Выброшено предметов:</gray> <gray><items_dropped></gray>"
+        - "<gray>Подобрано предметов:</gray> <white><items_picked_up></white>"
+
     advancements-summary:
       name: "<light_purple><bold>Общий прогресс достижений</bold></light_purple>"
       lore:
         - ""
         - "<gray>Выполнено:</gray> <white><done> из <total></white> <green>(<percent>%)</green>"
         - "<gray>Прогресс:</gray> <progress_bar>"
+        - ""
+        - "<yellow>Нажмите на любую ветку ниже, чтобы</yellow>"
+        - "<yellow>посмотреть выполненные и открытые задачи</yellow>"
     advancements-category:
       name: "<yellow><bold><category_name></bold></yellow>"
       lore:
         - ""
         - "<gray>Выполнено в ветке:</gray> <white><done> / <total></white> <green>(<percent>%)</green>"
+        - ""
+        - "<green>Нажмите, чтобы открыть список</green>"
+    advancement-entry-done:
+      name: "<green>✔ <title></green>"
+      lore:
+        - "<gray><description></gray>"
+        - ""
+        - "<dark_green>Статус: Выполнено</dark_green>"
+        - "<gray>Дата:</gray> <white><completed_at></white>"
+    advancement-entry-open:
+      name: "<red>✘ <title></red>"
+      lore:
+        - "<gray><description></gray>"
+        - ""
+        - "<red>Статус: Не выполнено</red>"
+    advancements-back:
+      name: "<yellow>← Назад к веткам достижений</yellow>"
+    advancements-page-prev:
+      name: "<aqua>← Предыдущая страница (<page>/<max_page>)</aqua>"
+    advancements-page-next:
+      name: "<aqua>Следующая страница (<page>/<max_page>) →</aqua>"
+
     top-category-switch:
-      name: "<gold><bold>Категория рейтинга</bold></gold>"
+      name: "<gold><bold>Категория рейтинга (<index>/<total>)</bold></gold>"
       lore:
         - ""
         - "<gray>Текущая:</gray> <yellow><current_category></yellow>"
         - ""
-        - "<green>Нажмите, чтобы переключить категорию</green>"
+        - "<green>ЛКМ — следующая категория</green>"
+        - "<aqua>ПКМ — предыдущая категория</aqua>"
     top-entry:
       name: "<gold>#<rank></gold> <white><player></white>"
       lore:
@@ -157,9 +294,16 @@ gui:
   top-categories:
     playtime: "Время в игре"
     mob_kills: "Убийства мобов"
+    player_kills: "Убийства игроков (PvP)"
     blocks_mined: "Добыто блоков"
+    blocks_placed: "Поставлено блоков"
+    diamonds_mined: "Добыто алмазов"
+    ancient_debris: "Добыто древних обломков"
     advancements: "Процент достижений"
     active_days: "Уникальные дни активности"
+    villager_trades: "Торги с жителями"
+    fish_caught: "Поймано рыбы"
+    aviate_distance: "Полёт на элитрах"
 
   advancement-tabs:
     story: "Майнкрафт (Сюжет)"
@@ -184,6 +328,29 @@ gui:
         - ""
         - "<red>Это действие необратимо!</red>"
         - "<yellow>Нажмите ещё раз в течение <seconds> сек.</yellow>"
+
+  confirm-reset:
+    title: "<dark_red><bold>Подтверждение сброса</bold></dark_red>"
+    info:
+      name: "<gold><bold>Вы уверены?</bold></gold>"
+      lore:
+        - ""
+        - "<gray>Будут безвозвратно удалены:</gray>"
+        - "<red>• Вся ванильная статистика</red>"
+        - "<red>• Все выполненные достижения</red>"
+        - "<red>• Уникальные дни активности</red>"
+        - ""
+        - "<dark_gray>Дата первого входа сохранится.</dark_gray>"
+    confirm:
+      name: "<green><bold>✔ ДА, СБРОСИТЬ СТАТИСТИКУ</bold></green>"
+      lore:
+        - ""
+        - "<yellow>Нажмите, чтобы подтвердить сброс</yellow>"
+    cancel:
+      name: "<red><bold>✘ НЕТ, ОТМЕНИТЬ</bold></red>"
+      lore:
+        - ""
+        - "<gray>Вернуться назад без изменений</gray>"
 
   close-button:
     name: "<gray>Закрыть меню</gray>"

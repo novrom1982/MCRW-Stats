@@ -24,8 +24,7 @@ public final class DatabaseManager {
             plugin.getDataFolder().mkdirs();
         }
         File dbFile = new File(plugin.getDataFolder(), "data.db");
-        String url = "jdbc:sqlite:" + dbFile.getAbsolutePath();
-        connection = DriverManager.getConnection(url);
+        connection = DriverManager.getConnection("jdbc:sqlite:" + dbFile.getAbsolutePath());
 
         try (Statement st = connection.createStatement()) {
             st.execute("PRAGMA journal_mode=WAL;");
@@ -38,9 +37,16 @@ public final class DatabaseManager {
                     first_played INTEGER NOT NULL,
                     play_time_ticks INTEGER NOT NULL DEFAULT 0,
                     mob_kills INTEGER NOT NULL DEFAULT 0,
+                    player_kills INTEGER NOT NULL DEFAULT 0,
                     blocks_mined INTEGER NOT NULL DEFAULT 0,
+                    blocks_placed INTEGER NOT NULL DEFAULT 0,
+                    diamonds_mined INTEGER NOT NULL DEFAULT 0,
+                    ancient_debris INTEGER NOT NULL DEFAULT 0,
                     advancements_percent REAL NOT NULL DEFAULT 0.0,
                     unique_active_days INTEGER NOT NULL DEFAULT 0,
+                    villager_trades INTEGER NOT NULL DEFAULT 0,
+                    fish_caught INTEGER NOT NULL DEFAULT 0,
+                    aviate_cm INTEGER NOT NULL DEFAULT 0,
                     last_active_date TEXT
                 );
             """);
@@ -52,6 +58,21 @@ public final class DatabaseManager {
                     PRIMARY KEY (uuid, active_date)
                 );
             """);
+
+            ensureColumn("player_profiles", "player_kills", "INTEGER NOT NULL DEFAULT 0");
+            ensureColumn("player_profiles", "blocks_placed", "INTEGER NOT NULL DEFAULT 0");
+            ensureColumn("player_profiles", "diamonds_mined", "INTEGER NOT NULL DEFAULT 0");
+            ensureColumn("player_profiles", "ancient_debris", "INTEGER NOT NULL DEFAULT 0");
+            ensureColumn("player_profiles", "villager_trades", "INTEGER NOT NULL DEFAULT 0");
+            ensureColumn("player_profiles", "fish_caught", "INTEGER NOT NULL DEFAULT 0");
+            ensureColumn("player_profiles", "aviate_cm", "INTEGER NOT NULL DEFAULT 0");
+        }
+    }
+
+    private void ensureColumn(String table, String column, String definition) {
+        try (Statement st = connection.createStatement()) {
+            st.execute("ALTER TABLE " + table + " ADD COLUMN " + column + " " + definition + ";");
+        } catch (SQLException ignored) {
         }
     }
 
@@ -86,7 +107,7 @@ public final class DatabaseManager {
                 ps.executeUpdate();
             }
         } catch (SQLException e) {
-            plugin.getLogger().warning("Ошибка записи ежедневной активности для " + name + ": " + e.getMessage());
+            plugin.getLogger().warning("Ошибка записи активности для " + name + ": " + e.getMessage());
         }
     }
 
@@ -96,42 +117,55 @@ public final class DatabaseManager {
                 "SELECT COUNT(*) FROM player_active_days WHERE uuid = ?")) {
             ps.setString(1, uuid.toString());
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return rs.getInt(1);
-                }
+                if (rs.next()) return rs.getInt(1);
             }
-        } catch (SQLException e) {
-            plugin.getLogger().warning("Ошибка подсчёта дней активности: " + e.getMessage());
+        } catch (SQLException ignored) {
         }
         return 0;
     }
 
-    public synchronized void upsertSnapshotCache(PlayerStatsSnapshot snap) {
+    public synchronized void upsertSnapshotCache(PlayerStatsSnapshot s) {
         if (connection == null) return;
         try (PreparedStatement ps = connection.prepareStatement("""
             INSERT INTO player_profiles (
-                uuid, name, first_played, play_time_ticks, mob_kills, blocks_mined, advancements_percent, unique_active_days
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                uuid, name, first_played, play_time_ticks, mob_kills, player_kills,
+                blocks_mined, blocks_placed, diamonds_mined, ancient_debris,
+                advancements_percent, unique_active_days, villager_trades, fish_caught, aviate_cm
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(uuid) DO UPDATE SET
                 name = excluded.name,
                 first_played = excluded.first_played,
                 play_time_ticks = excluded.play_time_ticks,
                 mob_kills = excluded.mob_kills,
+                player_kills = excluded.player_kills,
                 blocks_mined = excluded.blocks_mined,
+                blocks_placed = excluded.blocks_placed,
+                diamonds_mined = excluded.diamonds_mined,
+                ancient_debris = excluded.ancient_debris,
                 advancements_percent = excluded.advancements_percent,
-                unique_active_days = excluded.unique_active_days
+                unique_active_days = excluded.unique_active_days,
+                villager_trades = excluded.villager_trades,
+                fish_caught = excluded.fish_caught,
+                aviate_cm = excluded.aviate_cm
         """)) {
-            ps.setString(1, snap.uuid().toString());
-            ps.setString(2, snap.name());
-            ps.setLong(3, snap.firstPlayedMillis());
-            ps.setLong(4, snap.playTimeTicks());
-            ps.setLong(5, snap.totalMobKills());
-            ps.setLong(6, snap.totalBlocksMined());
-            ps.setDouble(7, snap.advancementsPercent());
-            ps.setInt(8, snap.uniqueActiveDays());
+            ps.setString(1, s.uuid().toString());
+            ps.setString(2, s.name());
+            ps.setLong(3, s.firstPlayedMillis());
+            ps.setLong(4, s.playTimeTicks());
+            ps.setLong(5, s.totalMobKills());
+            ps.setLong(6, s.playerKills());
+            ps.setLong(7, s.totalBlocksMined());
+            ps.setLong(8, s.totalBlocksPlaced());
+            ps.setLong(9, s.diamondOreMined());
+            ps.setLong(10, s.ancientDebrisMined());
+            ps.setDouble(11, s.advancementsPercent());
+            ps.setInt(12, s.uniqueActiveDays());
+            ps.setLong(13, s.villagerTrades());
+            ps.setLong(14, s.fishCaught());
+            ps.setLong(15, s.aviateCm());
             ps.executeUpdate();
         } catch (SQLException e) {
-            plugin.getLogger().warning("Ошибка обновления кэша профиля " + snap.name() + ": " + e.getMessage());
+            plugin.getLogger().warning("Ошибка обновления кэша профиля " + s.name() + ": " + e.getMessage());
         }
     }
 
@@ -146,16 +180,25 @@ public final class DatabaseManager {
 
             try (PreparedStatement ps = connection.prepareStatement("""
                 INSERT INTO player_profiles (
-                    uuid, name, first_played, play_time_ticks, mob_kills, blocks_mined, advancements_percent, unique_active_days, last_active_date
-                ) VALUES (?, ?, ?, 0, 0, 0, 0.0, 0, NULL)
+                    uuid, name, first_played, play_time_ticks, mob_kills, player_kills,
+                    blocks_mined, blocks_placed, diamonds_mined, ancient_debris,
+                    advancements_percent, unique_active_days, villager_trades, fish_caught, aviate_cm, last_active_date
+                ) VALUES (?, ?, ?, 0, 0, 0, 0, 0, 0, 0, 0.0, 0, 0, 0, 0, NULL)
                 ON CONFLICT(uuid) DO UPDATE SET
                     name = excluded.name,
                     first_played = excluded.first_played,
                     play_time_ticks = 0,
                     mob_kills = 0,
+                    player_kills = 0,
                     blocks_mined = 0,
+                    blocks_placed = 0,
+                    diamonds_mined = 0,
+                    ancient_debris = 0,
                     advancements_percent = 0.0,
                     unique_active_days = 0,
+                    villager_trades = 0,
+                    fish_caught = 0,
+                    aviate_cm = 0,
                     last_active_date = NULL
             """)) {
                 ps.setString(1, uuid.toString());
@@ -178,23 +221,19 @@ public final class DatabaseManager {
                 ps2.setString(1, uuid.toString());
                 ps2.executeUpdate();
             }
-        } catch (SQLException e) {
-            plugin.getLogger().warning("Ошибка удаления профиля из БД: " + e.getMessage());
+        } catch (SQLException ignored) {
         }
     }
 
     public synchronized int pruneDeletedAccounts() {
         if (connection == null) return 0;
         List<UUID> toDelete = new ArrayList<>();
-
         try (Statement st = connection.createStatement();
              ResultSet rs = st.executeQuery("SELECT uuid FROM player_profiles")) {
             while (rs.next()) {
                 try {
                     UUID uuid = UUID.fromString(rs.getString("uuid"));
-                    if (Bukkit.getPlayer(uuid) != null) {
-                        continue;
-                    }
+                    if (Bukkit.getPlayer(uuid) != null) continue;
                     if (!plugin.getStatsParser().hasAccountFiles(uuid)) {
                         toDelete.add(uuid);
                     }
@@ -202,13 +241,9 @@ public final class DatabaseManager {
                 }
             }
         } catch (SQLException e) {
-            plugin.getLogger().warning("Ошибка сканирования устаревших профилей: " + e.getMessage());
             return 0;
         }
-
-        for (UUID uuid : toDelete) {
-            deletePlayerCompletely(uuid);
-        }
+        for (UUID uuid : toDelete) deletePlayerCompletely(uuid);
         return toDelete.size();
     }
 
@@ -218,9 +253,7 @@ public final class DatabaseManager {
                 "SELECT uuid FROM player_profiles WHERE LOWER(name) = LOWER(?) LIMIT 1")) {
             ps.setString(1, name);
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return UUID.fromString(rs.getString("uuid"));
-                }
+                if (rs.next()) return UUID.fromString(rs.getString("uuid"));
             }
         } catch (Exception ignored) {
         }
@@ -234,9 +267,16 @@ public final class DatabaseManager {
         String safeColumn = switch (column) {
             case "playtime" -> "play_time_ticks";
             case "mob_kills" -> "mob_kills";
+            case "player_kills" -> "player_kills";
             case "blocks_mined" -> "blocks_mined";
+            case "blocks_placed" -> "blocks_placed";
+            case "diamonds_mined" -> "diamonds_mined";
+            case "ancient_debris" -> "ancient_debris";
             case "advancements" -> "advancements_percent";
             case "active_days" -> "unique_active_days";
+            case "villager_trades" -> "villager_trades";
+            case "fish_caught" -> "fish_caught";
+            case "aviate_distance" -> "aviate_cm";
             default -> "play_time_ticks";
         };
 
@@ -250,12 +290,7 @@ public final class DatabaseManager {
                         deletePlayerCompletely(uuid);
                         continue;
                     }
-                    rows.add(new CachedRow(
-                            uuid,
-                            rs.getString("name"),
-                            rs.getLong("first_played"),
-                            rs.getDouble("val")
-                    ));
+                    rows.add(new CachedRow(uuid, rs.getString("name"), rs.getLong("first_played"), rs.getDouble("val")));
                 }
             }
         } catch (Exception e) {
@@ -268,10 +303,7 @@ public final class DatabaseManager {
 
     public synchronized void close() {
         if (connection != null) {
-            try {
-                connection.close();
-            } catch (SQLException ignored) {
-            }
+            try { connection.close(); } catch (SQLException ignored) {}
         }
     }
 }

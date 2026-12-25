@@ -34,6 +34,14 @@ public final class MCRWStatsAdminCommand implements CommandExecutor, TabComplete
             return true;
         }
 
+        if (args.length > 0 && args[0].equalsIgnoreCase("sync")) {
+            Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+                String report = plugin.getStatsService().syncAllExistingPlayersWithReport();
+                sender.sendMessage("§a[MCRW-Stats] §f" + report);
+            });
+            return true;
+        }
+
         plugin.reloadConfig();
         plugin.getLocaleManager().reload();
         plugin.getStatsParser().refreshAdvancementRegistry();
@@ -44,7 +52,7 @@ public final class MCRWStatsAdminCommand implements CommandExecutor, TabComplete
     @Override
     public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1 && sender.hasPermission("mcrwstats.admin")) {
-            return List.of("reload", "cleanup");
+            return List.of("reload", "cleanup", "sync");
         }
         return List.of();
     }

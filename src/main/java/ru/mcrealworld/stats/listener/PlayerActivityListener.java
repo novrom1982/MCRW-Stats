@@ -26,9 +26,12 @@ public final class PlayerActivityListener implements Listener {
         String name = player.getName();
         long firstPlayed = player.getFirstPlayed() > 0 ? player.getFirstPlayed() : System.currentTimeMillis();
 
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () ->
-                plugin.getDatabaseManager().recordDailyActivity(uuid, name, firstPlayed)
-        );
+        player.saveData();
+
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+            plugin.getDatabaseManager().recordDailyActivity(uuid, name, firstPlayed);
+            plugin.getStatsService().loadSnapshot(uuid);
+        });
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

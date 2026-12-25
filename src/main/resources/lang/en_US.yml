@@ -25,32 +25,32 @@ gui:
       name: "<green><bold>General Overview</bold></green>"
       lore:
         - "<gray>Profile summary, server tenure,</gray>"
-        - "<gray>playtime and activity score.</gray>"
+        - "<gray>playtime and bank activity score.</gray>"
     combat:
       name: "<red><bold>Combat (PvP & PvE)</bold></red>"
       lore:
-        - "<gray>Player and mob kills, deaths</gray>"
-        - "<gray>and total damage statistics.</gray>"
+        - "<gray>PvP kills, mob hunting,</gray>"
+        - "<gray>bosses, raids and damage.</gray>"
     mining:
       name: "<aqua><bold>Mining & Building</bold></aqua>"
       lore:
-        - "<gray>Mined ores, placed blocks</gray>"
-        - "<gray>and crafted items.</gray>"
+        - "<gray>All ores, placed blocks,</gray>"
+        - "<gray>crafting and tool durability.</gray>"
     travel:
       name: "<yellow><bold>Travel & World</bold></yellow>"
       lore:
-        - "<gray>Distances traveled, elytra flight,</gray>"
-        - "<gray>fishing and villager trades.</gray>"
+        - "<gray>Ground, air & water distances,</gray>"
+        - "<gray>farming and daily life.</gray>"
     advancements:
       name: "<light_purple><bold>Advancements</bold></light_purple>"
       lore:
-        - "<gray>Advancement completion progress</gray>"
-        - "<gray>across all vanilla categories.</gray>"
+        - "<gray>Progress by category and list of</gray>"
+        - "<gray>completed & open advancements.</gray>"
     top:
       name: "<gold><bold>Top 10 Players</bold></gold>"
       lore:
-        - "<gray>Leaderboard of the most active</gray>"
-        - "<gray>players on the server.</gray>"
+        - "<gray>Server leaderboards across</gray>"
+        - "<gray>12 different categories.</gray>"
 
   items:
     profile:
@@ -63,14 +63,44 @@ gui:
         - "<gray>Unique active days:</gray> <green><active_days></green>"
         - "<gray>Activity score:</gray> <gold><activity_score> / 100</gold>"
     general-survival:
-      name: "<gold><bold>Survival & Progress</bold></gold>"
+      name: "<gold><bold>Survival & Experience</bold></gold>"
       lore:
         - ""
         - "<gray>Total deaths:</gray> <red><deaths></red>"
-        - "<gray>Mob kills:</gray> <white><mob_kills></white>"
-        - "<gray>Player kills:</gray> <white><player_kills></white>"
-        - "<gray>Advancements:</gray> <light_purple><adv_done> / <adv_total> (<adv_percent>%)</light_purple>"
+        - "<gray>Time since death:</gray> <green><time_since_death></green>"
+        - "<gray>Time since rest:</gray> <yellow><time_since_rest></yellow>"
         - "<gray>Items enchanted:</gray> <aqua><enchanted></aqua>"
+    general-combat-brief:
+      name: "<red><bold>Combat Summary</bold></red>"
+      lore:
+        - ""
+        - "<gray>Players killed:</gray> <green><player_kills></green>"
+        - "<gray>K/D Ratio:</gray> <yellow><kd_ratio></yellow>"
+        - "<gray>Mobs killed:</gray> <white><mob_kills></white>"
+        - "<gray>Damage dealt:</gray> <red><damage_dealt> ❤</red>"
+    general-resources-brief:
+      name: "<aqua><bold>Resources Summary</bold></aqua>"
+      lore:
+        - ""
+        - "<gray>Blocks mined:</gray> <white><total_mined></white>"
+        - "<gray>Blocks placed:</gray> <white><total_placed></white>"
+        - "<gray>Items crafted:</gray> <green><items_crafted></green>"
+        - "<gray>Diamonds / Debris mined:</gray> <aqua><diamond_ore></aqua> / <dark_purple><ancient_debris></dark_purple>"
+    general-social-brief:
+      name: "<yellow><bold>World & Interaction</bold></yellow>"
+      lore:
+        - ""
+        - "<gray>Villager trades:</gray> <green><villager_trades></green>"
+        - "<gray>Fish caught:</gray> <aqua><fish_caught></aqua>"
+        - "<gray>Animals bred:</gray> <gold><animals_bred></gold>"
+        - "<gray>Noteblocks played:</gray> <light_purple><noteblocks></light_purple>"
+    general-adv-brief:
+      name: "<light_purple><bold>Advancements Progress</bold></light_purple>"
+      lore:
+        - ""
+        - "<gray>Completed:</gray> <white><adv_done> of <adv_total></white> <green>(<adv_percent>%)</green>"
+        - "<gray>Bar:</gray> <progress_bar>"
+
     combat-pvp:
       name: "<red><bold>PvP Statistics</bold></red>"
       lore:
@@ -78,14 +108,30 @@ gui:
         - "<gray>Players killed:</gray> <green><player_kills></green>"
         - "<gray>Deaths by players:</gray> <red><player_deaths></red>"
         - "<gray>K/D Ratio:</gray> <yellow><kd_ratio></yellow>"
-    combat-pve:
-      name: "<gold><bold>Mob Hunting</bold></gold>"
+    combat-undead:
+      name: "<dark_green><bold>Night Mobs & Undead</bold></dark_green>"
       lore:
         - ""
         - "<gray>Total mob kills:</gray> <white><mob_kills></white>"
-        - "<gray>Zombies / Skeletons / Creepers:</gray> <gray><zombies> / <skeletons> / <creepers></gray>"
-        - "<gray>Endermen / Wither Skeletons:</gray> <gray><endermen> / <wither_skeletons></gray>"
-        - "<gray>Ender Dragon / Wither / Warden:</gray> <light_purple><ender_dragons> / <withers> / <wardens></light_purple>"
+        - "<gray>Zombies (all types):</gray> <green><zombies></green>"
+        - "<gray>Skeletons (all types):</gray> <white><skeletons></white>"
+        - "<gray>Creepers / Spiders:</gray> <yellow><creepers></yellow> / <gray><spiders></gray>"
+        - "<gray>Witches / Phantoms:</gray> <light_purple><witches></light_purple> / <aqua><phantoms></aqua>"
+    combat-dimensions:
+      name: "<dark_purple><bold>Nether & End Mobs</bold></dark_purple>"
+      lore:
+        - ""
+        - "<gray>Endermen / Shulkers:</gray> <light_purple><endermen></light_purple> / <light_purple><shulkers></light_purple>"
+        - "<gray>Wither Skeletons / Blazes:</gray> <gray><wither_skeletons></gray> / <gold><blazes></gold>"
+        - "<gray>Ghasts / Piglins:</gray> <white><ghasts></white> / <yellow><piglins></yellow>"
+    combat-bosses:
+      name: "<gold><bold>Bosses & Mini-Bosses</bold></gold>"
+      lore:
+        - ""
+        - "<gray>Ender Dragon:</gray> <light_purple><ender_dragons></light_purple>"
+        - "<gray>Wither:</gray> <dark_gray><withers></dark_gray>"
+        - "<gray>Warden:</gray> <dark_aqua><wardens></dark_aqua>"
+        - "<gray>Elder Guardian / Ravager:</gray> <aqua><elder_guardians></aqua> / <red><ravagers></red>"
     combat-damage:
       name: "<yellow><bold>Damage & Defense</bold></yellow>"
       lore:
@@ -93,60 +139,152 @@ gui:
         - "<gray>Damage dealt:</gray> <green><damage_dealt> ❤</green>"
         - "<gray>Damage taken:</gray> <red><damage_taken> ❤</red>"
         - "<gray>Blocked by shield:</gray> <aqua><damage_blocked> ❤</aqua>"
-    mining-ores:
-      name: "<aqua><bold>Valuable Ores Mined</bold></aqua>"
+    combat-raids:
+      name: "<gold><bold>Raids & Illagers</bold></gold>"
       lore:
         - ""
-        - "<gray>Total blocks mined:</gray> <white><total_mined></white>"
+        - "<gray>Raids triggered:</gray> <yellow><raids_triggered></yellow>"
+        - "<gray>Raids won:</gray> <green><raids_won></green>"
+        - "<gray>Pillagers / Vindicators:</gray> <gray><pillagers></gray> / <red><vindicators></red>"
+
+    mining-precious:
+      name: "<aqua><bold>Precious & Rare Ores</bold></aqua>"
+      lore:
+        - ""
         - "<gray>Ancient Debris:</gray> <dark_purple><ancient_debris></dark_purple>"
         - "<gray>Diamond Ore:</gray> <aqua><diamond_ore></aqua>"
         - "<gray>Emerald Ore:</gray> <green><emerald_ore></green>"
-        - "<gray>Gold / Iron Ore:</gray> <yellow><gold_ore></yellow> / <white><iron_ore></white>"
-        - "<gray>Coal / Copper Ore:</gray> <gray><coal_ore> / <copper_ore></gray>"
-    mining-building:
-      name: "<gold><bold>Building & Crafting</bold></gold>"
+    mining-common-ores:
+      name: "<gold><bold>Common Ores</bold></gold>"
       lore:
         - ""
-        - "<gray>Blocks placed:</gray> <white><total_placed></white>"
+        - "<gray>Gold Ore:</gray> <yellow><gold_ore></yellow>"
+        - "<gray>Iron Ore:</gray> <white><iron_ore></white>"
+        - "<gray>Copper Ore:</gray> <gold><copper_ore></gold>"
+        - "<gray>Coal Ore:</gray> <gray><coal_ore></gray>"
+        - "<gray>Redstone / Lapis / Quartz:</gray> <red><redstone_ore></red> / <blue><lapis_ore></blue> / <white><quartz_ore></white>"
+    mining-landscape:
+      name: "<green><bold>Mining & Building</bold></green>"
+      lore:
+        - ""
+        - "<gray>Total blocks mined:</gray> <white><total_mined></white>"
+        - "<gray>Total blocks placed:</gray> <white><total_placed></white>"
+        - "<gray>Stone / Deepslate:</gray> <gray><stone_mined></gray> / <dark_gray><deepslate_mined></dark_gray>"
+        - "<gray>Logs chopped:</gray> <gold><logs_mined></gold>"
+    mining-crafting:
+      name: "<yellow><bold>Crafting & Smithing</bold></yellow>"
+      lore:
+        - ""
         - "<gray>Items crafted:</gray> <green><items_crafted></green>"
-        - "<gray>Items used:</gray> <yellow><items_used></yellow>"
-        - "<gray>Items broken:</gray> <red><items_broken></red>"
-    travel-distance:
-      name: "<yellow><bold>Distances Traveled</bold></yellow>"
+        - "<gray>Items enchanted:</gray> <light_purple><enchanted></light_purple>"
+        - "<gray>Anvil uses:</gray> <aqua><anvil_used></aqua>"
+        - "<gray>Furnace uses:</gray> <gold><furnace_used></gold>"
+    mining-tools:
+      name: "<red><bold>Tools & Durability</bold></red>"
       lore:
         - ""
-        - "<gray>Walk & Sprint:</gray> <white><walk_km> km</white>"
+        - "<gray>Items used:</gray> <yellow><items_used></yellow>"
+        - "<gray>Total items broken:</gray> <red><items_broken></red>"
+        - "<gray>Pickaxes / Shovels / Axes broken:</gray> <aqua><pickaxes_broken></aqua> / <gray><shovels_broken></gray> / <gold><axes_broken></gold>"
+    mining-containers:
+      name: "<light_purple><bold>Workstations & Storage</bold></light_purple>"
+      lore:
+        - ""
+        - "<gray>Chests / Barrels opened:</gray> <gold><chests_opened></gold> / <yellow><barrels_opened></yellow>"
+        - "<gray>Shulkers / Ender Chests opened:</gray> <light_purple><shulkers_opened></light_purple> / <dark_purple><enderchests_opened></dark_purple>"
+        - "<gray>Brewing Stands / Beacons used:</gray> <green><brewing_used></green> / <aqua><beacons_used></aqua>"
+
+    travel-ground:
+      name: "<yellow><bold>Ground Movement</bold></yellow>"
+      lore:
+        - ""
+        - "<gray>Walk:</gray> <white><walk_km> km</white>"
+        - "<gray>Sprint:</gray> <green><sprint_km> km</green>"
+        - "<gray>Crouch:</gray> <gray><crouch_km> km</gray>"
+        - "<gray>Climb:</gray> <gold><climb_km> km</gold>"
+        - "<gray>Total jumps:</gray> <aqua><jumps></aqua>"
+    travel-air-water:
+      name: "<aqua><bold>Air & Water</bold></aqua>"
+      lore:
+        - ""
         - "<gray>Elytra flight:</gray> <aqua><aviate_km> km</aqua>"
         - "<gray>By boat:</gray> <blue><boat_km> km</blue>"
-        - "<gray>Mounted (horse/pig/strider):</gray> <gold><mount_km> km</gold>"
         - "<gray>Swimming & diving:</gray> <dark_aqua><swim_km> km</dark_aqua>"
-    travel-world:
-      name: "<green><bold>World Activity</bold></green>"
+    travel-mounts:
+      name: "<gold><bold>Mounts & Vehicles</bold></gold>"
       lore:
         - ""
-        - "<gray>Total jumps:</gray> <white><jumps></white>"
-        - "<gray>Fish caught:</gray> <aqua><fish_caught></aqua>"
-        - "<gray>Villager trades:</gray> <emerald><villager_trades></emerald>"
+        - "<gray>Total mounted:</gray> <gold><mount_km> km</gold>"
+        - "<gray>Horse:</gray> <yellow><horse_km> km</yellow>"
+        - "<gray>Minecart:</gray> <gray><minecart_km> km</gray>"
+        - "<gray>Strider / Pig / Ghast:</gray> <red><strider_km></red> / <light_purple><pig_km></light_purple> / <white><ghast_km> km</white>"
+    travel-farming:
+      name: "<green><bold>Farming & Nature</bold></green>"
+      lore:
+        - ""
         - "<gray>Animals bred:</gray> <yellow><animals_bred></yellow>"
+        - "<gray>Animals tamed:</gray> <green><animals_tamed></green>"
+        - "<gray>Fish caught:</gray> <aqua><fish_caught></aqua>"
+        - "<gray>Plants potted:</gray> <gold><potted_plants></gold>"
+    travel-villagers:
+      name: "<green><bold>Villages & Trading</bold></green>"
+      lore:
+        - ""
+        - "<gray>Villager trades:</gray> <green><villager_trades></green>"
+        - "<gray>Gifts to villagers:</gray> <yellow><villager_gifts></yellow>"
+        - "<gray>Bells rung:</gray> <gold><bell_rings></gold>"
+    travel-lifestyle:
+      name: "<light_purple><bold>Daily Life</bold></light_purple>"
+      lore:
+        - ""
         - "<gray>Nights slept in bed:</gray> <light_purple><sleep_in_bed></light_purple>"
+        - "<gray>Items dropped:</gray> <gray><items_dropped></gray>"
+        - "<gray>Items picked up:</gray> <white><items_picked_up></white>"
+
     advancements-summary:
       name: "<light_purple><bold>Overall Advancement Progress</bold></light_purple>"
       lore:
         - ""
         - "<gray>Completed:</gray> <white><done> of <total></white> <green>(<percent>%)</green>"
         - "<gray>Progress:</gray> <progress_bar>"
+        - ""
+        - "<yellow>Click any category below to view</yellow>"
+        - "<yellow>completed and open advancements</yellow>"
     advancements-category:
       name: "<yellow><bold><category_name></bold></yellow>"
       lore:
         - ""
         - "<gray>Completed in tab:</gray> <white><done> / <total></white> <green>(<percent>%)</green>"
+        - ""
+        - "<green>Click to view list</green>"
+    advancement-entry-done:
+      name: "<green>✔ <title></green>"
+      lore:
+        - "<gray><description></gray>"
+        - ""
+        - "<dark_green>Status: Completed</dark_green>"
+        - "<gray>Date:</gray> <white><completed_at></white>"
+    advancement-entry-open:
+      name: "<red>✘ <title></red>"
+      lore:
+        - "<gray><description></gray>"
+        - ""
+        - "<red>Status: Not completed</red>"
+    advancements-back:
+      name: "<yellow>← Back to categories</yellow>"
+    advancements-page-prev:
+      name: "<aqua>← Previous page (<page>/<max_page>)</aqua>"
+    advancements-page-next:
+      name: "<aqua>Next page (<page>/<max_page>) →</aqua>"
+
     top-category-switch:
-      name: "<gold><bold>Leaderboard Category</bold></gold>"
+      name: "<gold><bold>Leaderboard Category (<index>/<total>)</bold></gold>"
       lore:
         - ""
         - "<gray>Current:</gray> <yellow><current_category></yellow>"
         - ""
-        - "<green>Click to switch category</green>"
+        - "<green>Left-Click — next category</green>"
+        - "<aqua>Right-Click — previous category</aqua>"
     top-entry:
       name: "<gold>#<rank></gold> <white><player></white>"
       lore:
@@ -157,9 +295,16 @@ gui:
   top-categories:
     playtime: "Playtime"
     mob_kills: "Mob Kills"
+    player_kills: "Player Kills (PvP)"
     blocks_mined: "Blocks Mined"
+    blocks_placed: "Blocks Placed"
+    diamonds_mined: "Diamonds Mined"
+    ancient_debris: "Ancient Debris Mined"
     advancements: "Advancements %"
     active_days: "Unique Active Days"
+    villager_trades: "Villager Trades"
+    fish_caught: "Fish Caught"
+    aviate_distance: "Elytra Flight Distance"
 
   advancement-tabs:
     story: "Minecraft (Story)"
@@ -184,6 +329,29 @@ gui:
         - ""
         - "<red>This action cannot be undone!</red>"
         - "<yellow>Click again within <seconds>s to confirm.</yellow>"
+
+  confirm-reset:
+    title: "<dark_red><bold>Confirm Statistics Reset</bold></dark_red>"
+    info:
+      name: "<gold><bold>Are you sure?</bold></gold>"
+      lore:
+        - ""
+        - "<gray>This will permanently wipe:</gray>"
+        - "<red>• All vanilla statistics</red>"
+        - "<red>• All completed advancements</red>"
+        - "<red>• Unique active days</red>"
+        - ""
+        - "<dark_gray>Your first join date will be kept.</dark_gray>"
+    confirm:
+      name: "<green><bold>✔ YES, RESET STATISTICS</bold></green>"
+      lore:
+        - ""
+        - "<yellow>Click to confirm wipe</yellow>"
+    cancel:
+      name: "<red><bold>✘ NO, CANCEL</bold></red>"
+      lore:
+        - ""
+        - "<gray>Return back without changes</gray>"
 
   close-button:
     name: "<gray>Close Menu</gray>"
