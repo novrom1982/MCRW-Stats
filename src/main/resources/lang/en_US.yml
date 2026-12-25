@@ -1,0 +1,191 @@
+prefix: "<gradient:#2ecc71:#27ae60><bold>MC Real World</bold></gradient> <dark_gray>»</dark_gray> "
+
+messages:
+  no-permission: "<prefix><red>You do not have permission to perform this action.</red>"
+  no-permission-others: "<prefix><red>Viewing other players' statistics requires a higher rank.</red>"
+  player-only: "<prefix><red>This command can only be executed by a player.</red>"
+  player-not-found: "<prefix><red>Player <white><player></white> was not found or their account was purged due to inactivity.</red>"
+  reloaded: "<prefix><green>Configuration and language files reloaded successfully.</green>"
+  cleanup-done: "<prefix><green>Cleanup finished. Purged stale records from database: <white><count></white>.</green>"
+
+  joindate:
+    self: "<prefix><gray>Your first join date:</gray> <green><date></green> <dark_gray>(</dark_gray><yellow>tenure: <days> d.</yellow><dark_gray>)</dark_gray>"
+    other: "<prefix><gray>First join date of <white><player></white>:</gray> <green><date></green> <dark_gray>(</dark_gray><yellow>tenure: <days> d.</yellow><dark_gray>)</dark_gray>"
+
+  reset:
+    prompt: "<prefix><gold>Warning!</gold> <yellow>Click the reset button again within <seconds>s to completely wipe your statistics and advancements.</yellow>"
+    success: "<prefix><green>Your statistics and advancement progress have been completely reset.</green>"
+    expired: "<prefix><gray>Reset confirmation timed out.</gray>"
+
+gui:
+  title: "<dark_gray>Statistics:</dark_gray> <dark_green><bold><player></bold></dark_green>"
+
+  tabs:
+    general:
+      name: "<green><bold>General Overview</bold></green>"
+      lore:
+        - "<gray>Profile summary, server tenure,</gray>"
+        - "<gray>playtime and activity score.</gray>"
+    combat:
+      name: "<red><bold>Combat (PvP & PvE)</bold></red>"
+      lore:
+        - "<gray>Player and mob kills, deaths</gray>"
+        - "<gray>and total damage statistics.</gray>"
+    mining:
+      name: "<aqua><bold>Mining & Building</bold></aqua>"
+      lore:
+        - "<gray>Mined ores, placed blocks</gray>"
+        - "<gray>and crafted items.</gray>"
+    travel:
+      name: "<yellow><bold>Travel & World</bold></yellow>"
+      lore:
+        - "<gray>Distances traveled, elytra flight,</gray>"
+        - "<gray>fishing and villager trades.</gray>"
+    advancements:
+      name: "<light_purple><bold>Advancements</bold></light_purple>"
+      lore:
+        - "<gray>Advancement completion progress</gray>"
+        - "<gray>across all vanilla categories.</gray>"
+    top:
+      name: "<gold><bold>Top 10 Players</bold></gold>"
+      lore:
+        - "<gray>Leaderboard of the most active</gray>"
+        - "<gray>players on the server.</gray>"
+
+  items:
+    profile:
+      name: "<green><bold><player></bold></green>"
+      lore:
+        - ""
+        - "<gray>First join:</gray> <white><join_date></white>"
+        - "<gray>Server tenure:</gray> <yellow><join_days> d.</yellow>"
+        - "<gray>Total playtime:</gray> <aqua><play_time></aqua>"
+        - "<gray>Unique active days:</gray> <green><active_days></green>"
+        - "<gray>Activity score:</gray> <gold><activity_score> / 100</gold>"
+    general-survival:
+      name: "<gold><bold>Survival & Progress</bold></gold>"
+      lore:
+        - ""
+        - "<gray>Total deaths:</gray> <red><deaths></red>"
+        - "<gray>Mob kills:</gray> <white><mob_kills></white>"
+        - "<gray>Player kills:</gray> <white><player_kills></white>"
+        - "<gray>Advancements:</gray> <light_purple><adv_done> / <adv_total> (<adv_percent>%)</light_purple>"
+        - "<gray>Items enchanted:</gray> <aqua><enchanted></aqua>"
+    combat-pvp:
+      name: "<red><bold>PvP Statistics</bold></red>"
+      lore:
+        - ""
+        - "<gray>Players killed:</gray> <green><player_kills></green>"
+        - "<gray>Deaths by players:</gray> <red><player_deaths></red>"
+        - "<gray>K/D Ratio:</gray> <yellow><kd_ratio></yellow>"
+    combat-pve:
+      name: "<gold><bold>Mob Hunting</bold></gold>"
+      lore:
+        - ""
+        - "<gray>Total mob kills:</gray> <white><mob_kills></white>"
+        - "<gray>Zombies / Skeletons / Creepers:</gray> <gray><zombies> / <skeletons> / <creepers></gray>"
+        - "<gray>Endermen / Wither Skeletons:</gray> <gray><endermen> / <wither_skeletons></gray>"
+        - "<gray>Ender Dragon / Wither / Warden:</gray> <light_purple><ender_dragons> / <withers> / <wardens></light_purple>"
+    combat-damage:
+      name: "<yellow><bold>Damage & Defense</bold></yellow>"
+      lore:
+        - ""
+        - "<gray>Damage dealt:</gray> <green><damage_dealt> ❤</green>"
+        - "<gray>Damage taken:</gray> <red><damage_taken> ❤</red>"
+        - "<gray>Blocked by shield:</gray> <aqua><damage_blocked> ❤</aqua>"
+    mining-ores:
+      name: "<aqua><bold>Valuable Ores Mined</bold></aqua>"
+      lore:
+        - ""
+        - "<gray>Total blocks mined:</gray> <white><total_mined></white>"
+        - "<gray>Ancient Debris:</gray> <dark_purple><ancient_debris></dark_purple>"
+        - "<gray>Diamond Ore:</gray> <aqua><diamond_ore></aqua>"
+        - "<gray>Emerald Ore:</gray> <green><emerald_ore></green>"
+        - "<gray>Gold / Iron Ore:</gray> <yellow><gold_ore></yellow> / <white><iron_ore></white>"
+        - "<gray>Coal / Copper Ore:</gray> <gray><coal_ore> / <copper_ore></gray>"
+    mining-building:
+      name: "<gold><bold>Building & Crafting</bold></gold>"
+      lore:
+        - ""
+        - "<gray>Blocks placed:</gray> <white><total_placed></white>"
+        - "<gray>Items crafted:</gray> <green><items_crafted></green>"
+        - "<gray>Items used:</gray> <yellow><items_used></yellow>"
+        - "<gray>Items broken:</gray> <red><items_broken></red>"
+    travel-distance:
+      name: "<yellow><bold>Distances Traveled</bold></yellow>"
+      lore:
+        - ""
+        - "<gray>Walk & Sprint:</gray> <white><walk_km> km</white>"
+        - "<gray>Elytra flight:</gray> <aqua><aviate_km> km</aqua>"
+        - "<gray>By boat:</gray> <blue><boat_km> km</blue>"
+        - "<gray>Mounted (horse/pig/strider):</gray> <gold><mount_km> km</gold>"
+        - "<gray>Swimming & diving:</gray> <dark_aqua><swim_km> km</dark_aqua>"
+    travel-world:
+      name: "<green><bold>World Activity</bold></green>"
+      lore:
+        - ""
+        - "<gray>Total jumps:</gray> <white><jumps></white>"
+        - "<gray>Fish caught:</gray> <aqua><fish_caught></aqua>"
+        - "<gray>Villager trades:</gray> <emerald><villager_trades></emerald>"
+        - "<gray>Animals bred:</gray> <yellow><animals_bred></yellow>"
+        - "<gray>Nights slept in bed:</gray> <light_purple><sleep_in_bed></light_purple>"
+    advancements-summary:
+      name: "<light_purple><bold>Overall Advancement Progress</bold></light_purple>"
+      lore:
+        - ""
+        - "<gray>Completed:</gray> <white><done> of <total></white> <green>(<percent>%)</green>"
+        - "<gray>Progress:</gray> <progress_bar>"
+    advancements-category:
+      name: "<yellow><bold><category_name></bold></yellow>"
+      lore:
+        - ""
+        - "<gray>Completed in tab:</gray> <white><done> / <total></white> <green>(<percent>%)</green>"
+    top-category-switch:
+      name: "<gold><bold>Leaderboard Category</bold></gold>"
+      lore:
+        - ""
+        - "<gray>Current:</gray> <yellow><current_category></yellow>"
+        - ""
+        - "<green>Click to switch category</green>"
+    top-entry:
+      name: "<gold>#<rank></gold> <white><player></white>"
+      lore:
+        - ""
+        - "<gray>Value:</gray> <green><value></green>"
+        - "<gray>Server tenure:</gray> <yellow><join_days> d.</yellow>"
+
+  top-categories:
+    playtime: "Playtime"
+    mob_kills: "Mob Kills"
+    blocks_mined: "Blocks Mined"
+    advancements: "Advancements %"
+    active_days: "Unique Active Days"
+
+  advancement-tabs:
+    story: "Minecraft (Story)"
+    nether: "Nether"
+    end: "The End"
+    adventure: "Adventure"
+    husbandry: "Husbandry"
+
+  reset-button:
+    idle:
+      name: "<red><bold>Reset My Statistics</bold></red>"
+      lore:
+        - ""
+        - "<gray>Completely wipes your vanilla</gray>"
+        - "<gray>statistics and all advancements.</gray>"
+        - "<dark_gray>Your first join date will be kept.</dark_gray>"
+        - ""
+        - "<yellow>Click to initiate reset</yellow>"
+    confirm:
+      name: "<dark_red><bold>CONFIRM RESET</bold></dark_red>"
+      lore:
+        - ""
+        - "<red>This action cannot be undone!</red>"
+        - "<yellow>Click again within <seconds>s to confirm.</yellow>"
+
+  close-button:
+    name: "<gray>Close Menu</gray>"
+
+  time-format: "<days>d <hours>h <minutes>m"
