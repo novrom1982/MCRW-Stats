@@ -1,0 +1,31 @@
+name: MCRW-Stats
+version: '1.0.0'
+main: ru.mcrealworld.stats.MCRWStatsPlugin
+api-version: '26.3'
+authors: [Roman, MC Real World]
+description: Статистика игроков в GUI, дата первого входа и API активности для сервера MC Real World
+
+commands:
+  stats:
+    description: Открыть меню статистики игрока
+    usage: /stats [игрок]
+    aliases: [stat, statistics, статистика]
+  joindate:
+    description: Узнать дату первого входа на сервер
+    usage: /joindate [игрок]
+    aliases: [jd, firstjoin, стаж]
+  mcrwstats:
+    description: Управление плагином MCRW-Stats
+    usage: /mcrwstats <reload|cleanup>
+    permission: mcrwstats.admin
+
+permissions:
+  mcrwstats.stats.others:
+    description: Разрешает просматривать статистику других игроков через /stats <игрок>
+    default: op
+  mcrwstats.joindate.others:
+    description: Разрешает узнавать дату входа других игроков через /joindate <игрок>
+    default: op
+  mcrwstats.admin:
+    description: Административные команды перезагрузки и очистки кэша
+    default: op
